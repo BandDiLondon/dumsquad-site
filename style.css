@@ -124,3 +124,31 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.17; margin-bottom:
 .cadre-video { position: relative; width: 100%; max-width: 960px; margin-inline: auto; aspect-ratio: 16 / 9; border: 1px solid #5865a2; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 22px 58px #070a22; background: #000; }
 .cadre-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .chaine { margin-top: 1rem; color: var(--texte); text-align: center; }
+
+/* Casting : rendus Blender des escouades, des monstres et des boss (tools/blender/casting_site.py) */
+.casting { padding-block: clamp(2.7rem, 7vw, 5.25rem); border-top: 1px solid var(--bord); }
+.casting .intro { color: var(--texte); margin: -.4rem 0 1.6rem; }
+.casting h3 { color: var(--cyan); font-size: 1.35rem; margin: 2rem 0 .9rem; }
+.rangee { display: grid; gap: 1rem; }
+.escouade { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.monstres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.boss { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.carte {
+  margin: 0; padding: .6rem .7rem 1rem; text-align: center;
+  border: 1px solid var(--bord); border-radius: 1rem;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--teinte) 34%, transparent), transparent 68%), var(--panneau);
+}
+.carte img { display: block; width: 100%; height: auto; transition: transform .2s; filter: drop-shadow(0 12px 14px rgb(4 6 20 / .55)); }
+.carte:hover img { transform: translateY(-4px) scale(1.04); }
+.carte strong { display: block; font-family: Lilita, system-ui, sans-serif; font-weight: 400; font-size: 1.05rem; line-height: 1.2; color: var(--teinte); }
+.carte p { margin: .35rem 0 0; color: var(--texte); font-size: .9rem; line-height: 1.35; }
+.monstres .carte strong { font-size: 1.1rem; }
+.boss .carte strong { font-size: 1.35rem; }
+.boss .carte p { font-size: 1rem; }
+@media (max-width: 900px) {
+  /* Sur téléphone : chaque rangée défile de côté au lieu d'allonger la page */
+  .rangee { grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; }
+  .escouade, .monstres { grid-auto-columns: 44%; }
+  .boss { grid-auto-columns: 78%; }
+  .carte { scroll-snap-align: start; }
+}
