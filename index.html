@@ -43,13 +43,13 @@
     <section class="video" id="bande-annonce">
       <div class="largeur">
         <h2>La bande-annonce</h2>
-        <!-- Le lecteur YouTube (sans cookies) ne se charge qu'au clic ; sans JavaScript, le lien ouvre YouTube. -->
-        <a class="lecteur" href="https://www.youtube.com/watch?v=9qPqBteU2cw" data-video="9qPqBteU2cw"
-           aria-label="Lire la bande-annonce de DumSquad">
-          <img src="assets/bande_annonce.webp" width="1280" height="720" loading="lazy"
-               alt="Kévin le stagiaire, ses ennemis de bureau et une porte ×2 sous le titre DumSquad">
-          <span class="lecture" aria-hidden="true">▶</span>
-        </a>
+        <!-- Lecteur YouTube intégré (domaine sans cookies), dans un cadre 16:9 qui suit la largeur de la page -->
+        <div class="cadre-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/9qPqBteU2cw?rel=0" loading="lazy"
+                  title="DumSquad – bande-annonce officielle"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
         <p class="chaine">Plus de vidéos sur la <a href="https://www.youtube.com/@DumSquadgame">chaîne YouTube DumSquad <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
@@ -114,19 +114,5 @@
       </div>
     </div>
   </footer>
-  <script>
-    // Remplace la vignette par le lecteur YouTube sans cookies au premier clic.
-    document.querySelectorAll('.lecteur[data-video]').forEach((lien) => {
-      lien.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cadre = document.createElement('iframe');
-        cadre.src = `https://www.youtube-nocookie.com/embed/${lien.dataset.video}?autoplay=1&rel=0`;
-        cadre.title = 'Bande-annonce de DumSquad';
-        cadre.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        cadre.allowFullscreen = true;
-        lien.replaceWith(cadre);
-      });
-    });
-  </script>
 </body>
 </html>
