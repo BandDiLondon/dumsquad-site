@@ -18,6 +18,7 @@
     <nav class="largeur" aria-label="Navigation principale">
       <a class="marque" href="#accueil" aria-label="DumSquad, accueil">DUMSQUAD</a>
       <div class="liens">
+        <a href="#bande-annonce">Bande-annonce</a>
         <a href="#jeu">Le jeu</a>
         <a href="#captures">Captures</a>
         <a class="bouton petit" href="#beta">Bêta Android</a>
@@ -37,6 +38,19 @@
           <img src="assets/titre.webp" width="1080" height="1480" fetchpriority="high"
                alt="L’escouade de DumSquad et une horde de monstres devant les portes ×2 et +5">
         </figure>
+      </div>
+    </section>
+    <section class="video" id="bande-annonce">
+      <div class="largeur">
+        <h2>La bande-annonce</h2>
+        <!-- Le lecteur YouTube (sans cookies) ne se charge qu'au clic ; sans JavaScript, le lien ouvre YouTube. -->
+        <a class="lecteur" href="https://www.youtube.com/watch?v=9qPqBteU2cw" data-video="9qPqBteU2cw"
+           aria-label="Lire la bande-annonce de DumSquad">
+          <img src="assets/bande_annonce.webp" width="1280" height="720" loading="lazy"
+               alt="Kévin le stagiaire, ses ennemis de bureau et une porte ×2 sous le titre DumSquad">
+          <span class="lecture" aria-hidden="true">▶</span>
+        </a>
+        <p class="chaine">Plus de vidéos sur la <a href="https://www.youtube.com/@DumSquadgame">chaîne YouTube DumSquad <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
     <section class="jeu" id="jeu">
@@ -94,10 +108,25 @@
     <div class="largeur pied">
       <strong>Zero Good Ideas</strong>
       <div>
+        <a href="https://www.youtube.com/@DumSquadgame">YouTube</a>
         <a href="mailto:Banddilondon@gmail.com">Contact</a>
         <a href="https://banddilondon.github.io/dumsquad-confidentialite/">Politique de confidentialité</a>
       </div>
     </div>
   </footer>
+  <script>
+    // Remplace la vignette par le lecteur YouTube sans cookies au premier clic.
+    document.querySelectorAll('.lecteur[data-video]').forEach((lien) => {
+      lien.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cadre = document.createElement('iframe');
+        cadre.src = `https://www.youtube-nocookie.com/embed/${lien.dataset.video}?autoplay=1&rel=0`;
+        cadre.title = 'Bande-annonce de DumSquad';
+        cadre.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        cadre.allowFullscreen = true;
+        lien.replaceWith(cadre);
+      });
+    });
+  </script>
 </body>
 </html>
