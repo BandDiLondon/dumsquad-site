@@ -179,3 +179,10 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.17; margin-bottom:
   .liens { flex-wrap: nowrap; gap: .6rem; font-size: .9rem; white-space: nowrap; }
   .marque { font-size: 1.4rem; }
 }
+/* Versions précédentes : cartes plus compactes */
+.notes h2.anciennes { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 2.6rem 0 1.2rem; color: var(--texte); }
+.version.compacte { padding: clamp(1rem, 2.5vw, 1.5rem); margin-bottom: 1rem; }
+.version.compacte > header { margin-bottom: .6rem; }
+.version.compacte .numero { font-size: 1.2rem; }
+.version.compacte h2 { font-size: clamp(1.3rem, 2.8vw, 1.65rem); }
+.version + .retours { margin-top: 2rem; }
